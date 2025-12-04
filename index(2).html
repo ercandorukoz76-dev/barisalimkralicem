@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barışalım ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6ee;
+      padding-top: 60px;
+      overflow-x: hidden;
+    }
+
+    h1 { font-size: 28px; }
+
+    button {
+      padding: 15px 30px;
+      font-size: 22px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #ff4d79;
+      color: white;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      position: relative;
+    }
+
+    #waBtn {
+      margin-top: 25px;
+      padding: 15px 30px;
+      background: #25D366;
+      color: white;
+      font-size: 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: none;
+    }
+
+    #finalText {
+      margin-top: 40px;
+      font-size: 30px;
+      color: #d1005d;
+      display: none;
+      animation: glow 1.5s infinite;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff008c; }
+      50% { text-shadow: 0 0 20px #ff4da6; }
+      100% { text-shadow: 0 0 5px #ff008c; }
+    }
+
+    /* Kalp yağmuru efekti */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 25px;
+      animation: fall 3s linear;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Barışalım mı Kraliçem? ❤️</h1>
+
+<div id="buttons" style="margin-top: 40px;">
+  <button id="yesBtn">Evet</button>
+  <button id="noBtn">Hayır</button>
+</div>
+
+<h2 id="finalText"></h2>
+
+<a id="waBtn" href="https://wa.me/905315956734?text=Seni%20%C3%A7ok%20seviyorum%20krali%C3%A7em%20%E2%9D%A4%EF%B8%8F">
+  WhatsApp'tan Yaz ❤️
+</a>
+
+<script>
+  let yesBtn = document.getElementById("yesBtn");
+  let noBtn = document.getElementById("noBtn");
+  let finalText = document.getElementById("finalText");
+  let waBtn = document.getElementById("waBtn");
+  let noClicks = 0;
+  let yesSize = 22;
+
+  // Hayır butonu kaçma + zıplama
+  noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 70 + "%";
+    noBtn.style.top = Math.random() * 70 + "%";
+    noBtn.style.transform = "scale(1.3)";
+    setTimeout(() => noBtn.style.transform = "scale(1)", 200);
+
+    yesSize += 8;
+    yesBtn.style.fontSize = yesSize + "px";
+
+    if (noClicks >= 10) {
+      noBtn.style.display = "none";
+    }
+  });
+
+  // Evet butonu
+  yesBtn.addEventListener("click", () => {
+    finalText.innerText = "Seni Seviyorum Kraliçem ❤️";
+    finalText.style.display = "block";
+    waBtn.style.display = "inline-block";
+
+    // Kalp yağmuru başlasın
+    setInterval(createHeart, 200);
+  });
+
+  // Kalp yağmuru fonksiyonu
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
